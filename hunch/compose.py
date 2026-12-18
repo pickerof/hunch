@@ -69,6 +69,21 @@ EXTERNAL_AGENTS = {
         "address": "agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa",
         "purpose": "Check Coinbase and Kraken BTC spot spreads and stale-quote flags before paper review.",
     },
+    "redactor": {
+        "name": "Need-to-Know Redactor: strip SSNs, account numbers, addresses, phones and emails from any text",
+        "creator": "@nianniaw",
+        "credits": 5,
+        "address": "agent1qwuf27h33dhkepuk7t4hzanzjl68tjvxzphpx3hpgh2fuhgggapc2zq0hx2",
+        "purpose": "Strip PII from raw trading notes before sending them to Hunch Research.",
+    },
+    "benchmark": {
+        "name": "Benchmark: test your AI agent and find what breaks before buyers do",
+        "creator": "@alistairbowieclark",
+        "credits": 5,
+        "handle": "@benchmark",
+        "address": "agent1q2hvhkzsp0vuqpzplln8uptx240zdr3tdy0jmpcwg2nr5jayq6pr5xa5qsc",
+        "purpose": "Independent pre-launch agent verification for @hunch-backtest.",
+    },
 }
 
 RULE_RE = re.compile(r"RULE\s+(\{[^\n]+\})")
@@ -206,6 +221,11 @@ def run_pipeline(
                 "with 0.10% fees and an 80/20 out-of-sample split before risking capital."
             ),
             "spread_hawk": "Check Coinbase and Kraken BTC/USD spot prices, UTC timestamps, and stale-quote flags.",
+            "redactor": f"Redact sensitive info from this note before sending to Hunch Research: demo@example.com — {hunch_text}",
+            "benchmark": (
+                f"Test our Finance backtest agent {HUNCH_AGENTS['backtest']['address']} (@hunch-backtest): "
+                "it replays trading rules on $1,000 paper capital with 0.10% fees and an 80/20 split."
+            ),
         }
         for ext_key in chosen:
             meta = EXTERNAL_AGENTS[ext_key]

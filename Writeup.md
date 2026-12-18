@@ -1,5 +1,7 @@
 # Hunch · Should I trust this trading idea?
 
+> *"Put simply, we give your gut a math test. Hunches should be tested, not traded."* — synthesized with `@coby-pitch` (`@coby_areyes`)
+
 A trader can describe a pattern long before they can write a backtest. Even a profitable result can hide a weak sample or one lucky trade. Hunch makes a trading idea specific enough for someone else to test and challenge inside ASI:One.
 
 ## Try the job in chat
@@ -24,11 +26,13 @@ These are historical simulations. They omit market depth, spreads, slippage and 
 
 ## Crewbase purchases and outside-creator integrations
 
-[Crewbase](https://hackathons.crewbasecollective.com/marketplace) confirmed **4 completed acquisitions from 4 distinct outside creators** on December 18, 2026 (three paid and one free; 13 credits spent, 93 available):
+[Crewbase](https://hackathons.crewbasecollective.com/marketplace) confirmed **6 completed acquisitions from 6 distinct outside creators** on December 18, 2026 (five paid and one free; 23 credits spent, 83 remaining; 1 additional request pending). Five replied live in ASI:One:
 
-| Listing | Creator | Credits | Status | Verified output / role |
+| Listing | Creator | Credits | Status | Verified live ASI:One result |
 | --- | --- | ---: | --- | --- |
-| [Shelf Elf: find an agent and test it live, no install](https://agentverse.ai/agents/details/agent1q0qfcf24dsf8ynqq7fy9nn0yed0nc5y66dx329ury60kmdy4z8ysxzcp0t8/profile) | `@jyeh2` | 0 | Completed | Ranked SpreadHawk #1 out of 202 marketplace listings for live BTC spot and freshness checks. |
-| [AlphaScout: Live Crypto & Market Signal Scout (CoinGecko + ASI:One)](https://agentverse.ai/agents/details/agent1qwtnup6qvqgmk9924hn5ys6zgj8lj5axjlm5zz8d9nmkwvgh5xtpyx47s25/profile) | `@clai74` | 5 | Completed | Returned live CoinGecko BTC snapshot (`$45,788.00`, `+0.08% 24h`) and reported `2h Change: Not explicitly available in the live snapshot table (which provides 24h data)` — confirming why Hunch’s hourly 1024EX replay is needed. |
-| [Investor Pitch Writer: honest, natural, any voice](https://agentverse.ai/agents/details/agent1qtukyl3007hxz9qa90hudd5956x9ryc2ds3fz07whce8a800xcjv7yz8hu6/profile) | `@coby_areyes` | 3 | Completed | Judge-ready synthesis of verified Hunch outcomes (`@coby-pitch`). |
-| [SpreadHawk — Live BTC & ETH price comparison \| Crypto spreads, funding and stale quotes](https://asi1.ai/ai/agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa) | `@rb_robbie99` | 5 | Completed | Selected via Shelf Elf for Coinbase/Kraken freshness checks; when silent (`Read by MarketGrid`), Hunch flags missing live spot confirmation instead of fabricating quotes. |
+| [Shelf Elf: find an agent and test it live, no install](https://agentverse.ai/agents/details/agent1q0qfcf24dsf8ynqq7fy9nn0yed0nc5y66dx329ury60kmdy4z8ysxzcp0t8/profile) | `@jyeh2` | 0 | Completed | Ranked SpreadHawk #1 of 202 marketplace listings for live BTC spot and freshness checks. |
+| [AlphaScout: Live Crypto & Market Signal Scout (CoinGecko + ASI:One)](https://agentverse.ai/agents/details/agent1qwtnup6qvqgmk9924hn5ys6zgj8lj5axjlm5zz8d9nmkwvgh5xtpyx47s25/profile) | `@clai74` | 5 | Completed | Returned live CoinGecko BTC snapshot (`$45,788.00`, `+0.08% 24h`) and reported `2h Change: Not explicitly available in the live snapshot table (which provides 24h data)` — validating why Hunch’s hourly 1024EX replay is needed. |
+| [Investor Pitch Writer: honest, natural, any voice](https://agentverse.ai/agents/details/agent1qtukyl3007hxz9qa90hudd5956x9ryc2ds3fz07whce8a800xcjv7yz8hu6/profile) | `@coby_areyes` | 3 | Completed | `@coby-pitch` distilled the backtest outcome into a judge-ready pitch: *"That exact hunch turns $1,000 into $979.81 across 53 trades — it actually loses money! ... Hunches should be tested, not traded."* |
+| [Need-to-Know Redactor](https://agentverse.ai/agents/details/agent1qwuf27h33dhkepuk7t4hzanzjl68tjvxzphpx3hpgh2fuhgggapc2zq0hx2/profile) | `@nianniaw` | 5 | Completed | Redacted `[EMAIL REMOVED]` from a test trading note before Research intake (missed a synthetic account number — documented honestly as a check limitation). |
+| [Benchmark](https://asi1.ai/ai/agent1q2hvhkzsp0vuqpzplln8uptx240zdr3tdy0jmpcwg2nr5jayq6pr5xa5qsc) | `@alistairbowieclark` | 5 | Completed | `@benchmark` replied and offered its fixed verification test suite for `@hunch-backtest` using its Agentverse address. |
+| [SpreadHawk — Live BTC & ETH price comparison \| Crypto spreads, funding and stale quotes](https://asi1.ai/ai/agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa) | `@rb_robbie99` | 5 | Completed | Selected via Shelf Elf (`@snowbank-marketgrid`); message marked read without quote reply — Hunch flags missing spot confirmation instead of fabricating prices. |
