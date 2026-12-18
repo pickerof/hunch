@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+*.sqlite*
+node_modules/
+.next/
+.runtime/
+*.log
+*.tsbuildinfo
+.pytest_cache/
+.ruff_cache/
