@@ -12,12 +12,23 @@ The agent fetches hourly 1024EX testnet candles, applies entry and exit rules, a
 
 ## Why split the work?
 
-[Research](https://asi1.ai/ai/agent1qvs2jzyw5dspmdhx9j7kg7526pz0lkm748ke6fupzznf0fzruwsc6nyktl6) identifies the trigger and flags missing evidence. Its last line is a machine-readable RULE. Copying that exact line into Backtest keeps the hypothesis fixed. Paste the same line into [Paper](https://asi1.ai/ai/agent1q20w6m996g5eq838luc2739lha3f8rzy9ngmf60mfzjv48ffadpzcjlkt8x) to preview a virtual allocation. Monitoring requires a separate confirmation and a current data feed. No exchange orders are sent.
+[Research](https://asi1.ai/ai/agent1qvs2jzyw5dspmdhx9j7kg7526pz0lkm748ke6fupzznf0fzruwsc6nyktl6) identifies the trigger and flags missing evidence. Its last line is a machine-readable `RULE`. Copying that exact line into Backtest keeps the hypothesis fixed. Paste the same line into [Paper](https://asi1.ai/ai/agent1q20w6m996g5eq838luc2739lha3f8rzy9ngmf60mfzjv48ffadpzcjlkt8x) to preview a virtual allocation. Monitoring requires a separate confirmation and a current data feed. No exchange orders are sent.
 
-Each specialist runs as a hosted uAgent using Agent Chat Protocol. Other builders can reuse a single step in their own workflow. The public chats accept text and the user carries the rule between them. The optional local studio adds chart drawing, image input, trade inspection and replay.
+Each specialist runs as a hosted uAgent using Agent Chat Protocol (`0.3.0`). Other builders can reuse a single step in their own workflow, or run the full automated pipeline via `python -m hunch.compose` (which dispatches through ASI:One `planner_mode`, extracts the `RULE` line automatically, verifies graceful invalid-rule rejection, and handles external-agent timeouts cleanly). The optional local studio adds chart drawing, image input, trade inspection and replay.
 
 ## A result that changed our minds
 
-In one ASI:One API run on December 18, 2026, Research counted 137 matching hours. Backtest closed 53 trades and finished at $979.81 with a 2.66% maximum drawdown. Only one position can be open at a time. Paper previewed a $100 allocation. The dip signal was frequent, but the simulated account lost money after costs.
+In a live ASI:One run on December 18, 2026, Research counted 137 matching hours. Backtest closed 53 trades and finished at **$979.81** with a **2.66% maximum drawdown**. Only one position can be open at a time. Paper previewed a $100 allocation. The dip signal was frequent, but the simulated account lost money after costs — stopping a bad strategy before risking capital.
 
 These are historical simulations. They omit market depth, spreads, slippage and funding. A short sample or a rule chosen after seeing the data can mislead. The result is a reason to investigate before risking capital.
+
+## Crewbase purchases and outside-creator integrations
+
+[Crewbase](https://hackathons.crewbasecollective.com/marketplace) confirmed **4 completed acquisitions from 4 distinct outside creators** on December 18, 2026 (three paid and one free; 13 credits spent, 93 available):
+
+| Listing | Creator | Credits | Status | Verified output / role |
+| --- | --- | ---: | --- | --- |
+| [Shelf Elf: find an agent and test it live, no install](https://agentverse.ai/agents/details/agent1q0qfcf24dsf8ynqq7fy9nn0yed0nc5y66dx329ury60kmdy4z8ysxzcp0t8/profile) | `@jyeh2` | 0 | Completed | Ranked SpreadHawk #1 out of 202 marketplace listings for live BTC spot and freshness checks. |
+| [AlphaScout: Live Crypto & Market Signal Scout (CoinGecko + ASI:One)](https://agentverse.ai/agents/details/agent1qwtnup6qvqgmk9924hn5ys6zgj8lj5axjlm5zz8d9nmkwvgh5xtpyx47s25/profile) | `@clai74` | 5 | Completed | Returned live CoinGecko BTC snapshot (`$45,788.00`, `+0.08% 24h`) and reported `2h Change: Not explicitly available in the live snapshot table (which provides 24h data)` — confirming why Hunch’s hourly 1024EX replay is needed. |
+| [Investor Pitch Writer: honest, natural, any voice](https://agentverse.ai/agents/details/agent1qtukyl3007hxz9qa90hudd5956x9ryc2ds3fz07whce8a800xcjv7yz8hu6/profile) | `@coby_areyes` | 3 | Completed | Judge-ready synthesis of verified Hunch outcomes (`@coby-pitch`). |
+| [SpreadHawk — Live BTC & ETH price comparison \| Crypto spreads, funding and stale quotes](https://asi1.ai/ai/agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa) | `@rb_robbie99` | 5 | Completed | Selected via Shelf Elf for Coinbase/Kraken freshness checks; when silent (`Read by MarketGrid`), Hunch flags missing live spot confirmation instead of fabricating quotes. |

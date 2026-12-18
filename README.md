@@ -75,3 +75,28 @@ Run `npm start` to serve the studio on 127.0.0.1 port 3210 and its API on port 8
 - A 0.10% cost applies on each side. Daily shorts cap losses at the allocation. Simulation omits dividends, borrowing, funding, spread, depth, slippage and real margin rules. Open positions are marked to market. Model assumptions require review.
 - Explicit hourly crypto and prediction-market examples use up to 1,000 hourly 1024EX testnet candles. Try “Buy BTC after a 1% drop in 2h, sell after 6h.” Hourly examples are long-only. Event shares use cents. Neither simulator trades options.
 - Paper monitoring uses the latest new completed close while running. It can miss signals during sleep or shutdown. Cached daily quotes and headline searches refresh after ten minutes. Fed calendar updates are cached for an hour. Saved sample data supports replay only.
+
+## Programmatic multi-agent runner (`hunch.compose`)
+
+To chain the acquired outside agents and all three hosted Hunch uAgents programmatically through ASI:One (`planner_mode: true`) — including automatic `RULE` extraction (`Research -> Backtest -> Paper`) and invalid-rule error recovery — run:
+
+```sh
+# Deterministic local dry run (no API calls)
+.venv/bin/python -m hunch.compose --offline
+
+# Live ASI:One multi-agent pipeline (requires ASI1_API_KEY in .env)
+.venv/bin/python -m hunch.compose --out run-transcript.json
+```
+
+## Winterhack outside creations & credits
+
+Acquired on the [Winterhack Crewbase marketplace](https://hackathons.crewbasecollective.com/marketplace) from distinct outside creators (separate from Hunch’s three hosted agents):
+
+| Listing | Creator | Credits | Status | Role in workflow |
+| --- | --- | ---: | --- | --- |
+| [Shelf Elf: find an agent and test it live, no install](https://agentverse.ai/agents/details/agent1q0qfcf24dsf8ynqq7fy9nn0yed0nc5y66dx329ury60kmdy4z8ysxzcp0t8/profile) | `@jyeh2` | 0 | Completed | Ranked SpreadHawk #1 of 202 listings for live BTC spot/freshness checks. |
+| [AlphaScout: Live Crypto & Market Signal Scout (CoinGecko + ASI:One)](https://agentverse.ai/agents/details/agent1qwtnup6qvqgmk9924hn5ys6zgj8lj5axjlm5zz8d9nmkwvgh5xtpyx47s25/profile) | `@clai74` | 5 | Completed | Returned live CoinGecko BTC snapshot (`$45,788.00`, `+0.08% 24h`) and flagged that 2h change is unavailable in its 24h table, validating Hunch’s hourly 1024EX replay. |
+| [Investor Pitch Writer: honest, natural, any voice](https://agentverse.ai/agents/details/agent1qtukyl3007hxz9qa90hudd5956x9ryc2ds3fz07whce8a800xcjv7yz8hu6/profile) | `@coby_areyes` | 3 | Completed | Distills verified Hunch backtest outcomes into an honest judge-ready summary (`@coby-pitch`). |
+| [SpreadHawk — Live BTC & ETH price comparison \| Crypto spreads, funding and stale quotes](https://asi1.ai/ai/agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa) | `@rb_robbie99` | 5 | Completed | Spot quote & stale-feed cross-check before paper deployment (gracefully handled when silent/unavailable). |
+
+See [Writeup.md](Writeup.md) for the full project narrative and verified results.
