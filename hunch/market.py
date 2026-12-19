@@ -3,11 +3,13 @@
 import asyncio
 import hashlib
 import json
+import re
 import time
 from collections import deque
 
 from . import engine, lab, planner, sources, store
 
+HOSTED = json.loads((engine.ROOT / "hosting/addresses.json").read_text())
 EXAMPLE = "Buy BTC after a 1% drop in 2h, sell after 6h."
 PROMPTS = {
     "research": [
@@ -144,7 +146,7 @@ def paper_preview(owner, r):
         )
     return (
         f"PAPER PREVIEW\n{describe(r)}\n{r.market} last close ${latest:,.4f} ({source}). "
-        f"First allocation ${10 * r.size:.2f} from $1,000 virtual cash. No orders placed. "
+        f"First allocation ${r.dollars or 10 * r.size:.2f} from $1,000 virtual cash. No orders placed. "
         "Reply deploy within 30 minutes to start tracking new closes. No wallet or real money."
     )
 
@@ -166,9 +168,21 @@ def activity(owner):
     )
 
 
+MENTION_RE = re.compile(r"^@([\w.-]+)(?:[,:]|\s|$)\s*")
+
+
+def strip_mention(text, role):
+    """ASI:One prefixes a chat with our address or handle. Keep other mentions intact."""
+    text = text.strip()
+    match = MENTION_RE.match(text)
+    if match and match[1].lower() in (f"hunch-{role}", HOSTED[role]):
+        return text[match.end() :]
+    return text
+
+
 async def reply(role, sender, text, control):
     owner = hashlib.sha256(("market:" + sender).encode()).hexdigest()
-    q = text.strip()
+    q = strip_mention(text, role)
     cmd = q.lower().rstrip(".!")
     if cmd in ("", "hi", "hello", "help", "example"):
         return HOW[role] + "\nTry “" + PROMPTS[role][0] + "”"

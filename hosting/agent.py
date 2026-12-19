@@ -140,6 +140,7 @@ def preview(db, owner, r):
 
 def answer(db, sender, q):
     owner = hashlib.sha256(sender.encode()).hexdigest()
+    q = market.strip_mention(q, ROLE)
     cmd = q.lower().rstrip(".!")
     if cmd in ("", "hi", "hello", "help", "example"):
         return market.HOW[ROLE] + "\nTry “" + market.PROMPTS[ROLE][0] + "”"
@@ -152,7 +153,10 @@ def answer(db, sender, q):
     if ROLE == "paper":
         db.set("draft" + owner, {})
     if q[:5].upper() == "RULE ":
-        r = market.parse(q)
+        try:
+            r = market.parse(q)
+        except (ValueError, TypeError):
+            return "I couldn't read that rule. Send help for an example."
     else:
         m = "990191699" if "variational" in cmd or "yes" in cmd.split() else "BTC"
         r, _ = planner.plan(q, m, use_model=False)

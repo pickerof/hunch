@@ -39,3 +39,18 @@ def test_display_keeps_cards_and_does_not_trigger_math():
         market.display(message)
         == 'All · USD 964.30\n\nLate · USD 952.10\n\nRULE {"name":"$BTC"}'
     )
+
+
+def test_strip_leading_asi1_agent_mentions(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "DB", tmp_path / "demo.sqlite")
+    monkeypatch.setenv("HUNCH_OFFLINE", "1")
+    monkeypatch.setattr(engine, "history", lambda m: (engine.fixture(m), "testnet"))
+
+    def ask(role, text, sender="builder"):
+        return asyncio.run(agents.respond(role, sender, text, None, public=True))
+
+    rule = ask("research", market.EXAMPLE).splitlines()[-1]
+    assert "HISTORICAL REPLAY" in ask("backtest", f"@hunch-backtest {rule}")
+    assert "PAPER PREVIEW" in ask("paper", f"@hunch-paper {rule}")
+    assert "running" in ask("paper", "@hunch-paper deploy")
+    assert "couldn't read" in ask("backtest", "@hunch-backtest RULE {invalid}")
